@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BlushBerry | Products</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h1 class="logo">BlushBerry</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="cart.html">Cart</a></li>
+  </ul>
+  <div class="credits-box">
+    Credits: ₹<span id="credits"></span>
+  </div>
+</nav>
+
+<section class="products-page">
+  <h2 class="section-title">Our Premium Collection</h2>
+
+  <div class="product-container">
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348">
+      <h3>Velvet Matte Lipstick</h3>
+      <p>₹799</p>
+      <button onclick="addToCart('Velvet Matte Lipstick',799)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="Screenshot 2026-03-03 162438.png">
+      <h3>Glow Foundation</h3>
+      <p>₹1299</p>
+      <button onclick="addToCart('Glow Foundation',1299)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd">
+      <h3>Berry Blush</h3>
+      <p>₹699</p>
+      <button onclick="addToCart('Berry Blush',699)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="mascara.jpg">
+      <h3>Luxury Mascara</h3>
+      <p>₹999</p>
+      <button onclick="addToCart('Luxury Mascara',999)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="Eyeshawdow.webp">
+      <h3>Shimmer Eyeshadow Palette</h3>
+      <p>₹1499</p>
+      <button onclick="addToCart('Shimmer Eyeshadow Palette',1499)">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="hydra glow primmer.webp">
+      <h3>Hydra Glow Primer</h3>
+      <p>₹899</p>
+      <button onclick="addToCart('Hydra Glow Primer',899)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="lip balm.webp">
+      <h3>Lip Balm</h3>
+      <p>₹299</p>
+      <button onclick="addToCart('Lip Balm',299)">Add to Cart</button>
+    </div>
+     <div class="product-card">
+      <img src="Pink Aura.jpg">
+      <h3>Pink Aura Gloss</h3>
+      <p>₹999</p>
+      <button onclick="addToCart('Pink Aura Gloss',999)">Add to Cart</button>
+    </div>
+
+     <div class="product-card">
+      <img src="BB Cream.webp">
+      <h3>BB Cream</h3>
+      <p>₹599</p>
+      <button onclick="addToCart('BB Cream',599)">Add to Cart</button>
+    </div>
+
+
+
+  </div>
+</section>
+
+<div id="popup" class="popup"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

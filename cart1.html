@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BlushBerry | Cart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h1 class="logo">BlushBerry</h1>
+  <ul>
+    <li><a href="products.html">Products</a></li>
+  </ul>
+  <div class="credits-box">
+    Credits: ₹<span id="credits"></span>
+  </div>
+</nav>
+
+<section class="cart-page">
+  <h2 class="section-title">Your Cart</h2>
+
+  <div id="cart-items"></div>
+
+  <h3>Total: ₹<span id="total"></span></h3>
+
+<button class="purchase-btn" onclick="openBilling()">Proceed to Purchase</button>
+</section>
+
+<!-- BILLING MODAL -->
+<div id="billing-modal" class="modal">
+  <div class="modal-content">
+    <h3>Billing Details</h3>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="mobile" placeholder="Mobile Number">
+    <textarea id="address" placeholder="Address"></textarea>
+    <button onclick="purchase()">Confirm Purchase</button>
+  </div>
+</div>
+
+<!-- POPUP MESSAGE -->
+<div id="popup" class="popup"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

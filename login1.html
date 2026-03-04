@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BlushBerry Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background:#000;
+}
+
+/* Background Video */
+.bg-video{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+  filter: brightness(0.85) saturate(1.1);
+}
+
+/* Black depth layer */
+.black-layer{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+  z-index:-2;
+}
+
+/* Soft pink tint */
+.video-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(255,182,193,0.08);
+  z-index:-1;
+}
+
+/* Glass Login Card */
+.login-wrapper{
+  width:90%;
+  max-width:420px;
+  padding:50px 40px;
+  border-radius:22px;
+
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 25px 70px rgba(0,0,0,0.6);
+
+  text-align:center;
+}
+
+/* Heading */
+.login-title{
+  font-size:28px;
+  font-weight:700;
+  color:#ffffff;
+  margin-bottom:30px;
+}
+
+/* Input Fields */
+.input-group{
+  margin-bottom:20px;
+  text-align:left;
+}
+
+.input-group label{
+  font-size:13px;
+  color:#ffffff;
+  margin-bottom:6px;
+  display:block;
+}
+
+.input-group input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.25);
+  outline:none;
+  font-size:14px;
+  background:rgba(255,255,255,0.08);
+  color:#ffffff;
+}
+
+.input-group input::placeholder{
+  color:rgba(255,255,255,0.7);
+}
+
+.input-group input:focus{
+  border-color:#ff4f81;
+  box-shadow:0 0 10px rgba(255,79,129,0.4);
+}
+
+/* Login Button */
+.login-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:#ff4f81;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+  margin-top:10px;
+}
+
+.login-btn:hover{
+  background:#e6005c;
+  box-shadow:0 15px 35px rgba(255,63,122,0.4);
+}
+
+/* Footer link */
+.bottom-text{
+  margin-top:20px;
+  font-size:13px;
+  color:#ffffff;
+}
+
+.bottom-text span{
+  color:#ff4f81;
+  cursor:pointer;
+  font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Background Video -->
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="videobb.mp4" type="video/mp4">
+</video>
+
+<div class="black-layer"></div>
+<div class="video-overlay"></div>
+
+<!-- Login Card -->
+<div class="login-wrapper">
+  <div class="login-title">Login to BlushBerry</div>
+
+  <div class="input-group">
+    <label>Email</label>
+    <input type="email" placeholder="Enter your email">
+  </div>
+
+  <div class="input-group">
+    <label>Password</label>
+    <input type="password" placeholder="Enter your password">
+  </div>
+
+ <a href="index.html">
+  <button class="login-btn">Login</button>
+</a>
+  <div class="bottom-text">
+    Don’t have an account? <span>Sign Up</span>
+  </div>
+</div>
+
+</body>
+</html>

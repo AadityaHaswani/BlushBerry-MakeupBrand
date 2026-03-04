@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BlushBerry</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background:#000;
+}
+
+/* Background Video */
+.bg-video{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+  filter: brightness(0.85) saturate(1.1);
+}
+
+/* Black separation layer */
+.black-layer{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.30);
+  z-index:-2;
+}
+
+/* Soft pink overlay */
+.video-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(255,182,193,0.08);
+  z-index:-1;
+}
+
+/* LIGHTER MATTE BLACK GLASS */
+.intro-wrapper{
+  width:auto;
+  max-width:520px;
+  padding:60px 50px;
+  border-radius:22px;
+
+  /* Reduced tint */
+  background:rgba(20,20,20,0.32);
+
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 25px 70px rgba(0,0,0,0.5);
+
+  text-align:center;
+}
+
+.logo{
+  display:inline-block;
+  padding:14px 36px;
+  border-radius:16px;
+
+  font-size:40px;
+  font-weight:700;
+  letter-spacing:2px;
+
+  text-decoration:none;   /* underline remove */
+  color:white;
+
+  background:linear-gradient(135deg,#ff3f7a,#ff6fa5);
+  box-shadow:0 15px 40px rgba(255,63,122,0.35);
+
+  transition:all .4s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Hover Effect */
+.logo:hover{
+  transform:translateY(-5px) scale(1.05);
+  box-shadow:0 20px 50px rgba(255,63,122,0.55);
+}
+
+/* Subtle Shine Animation */
+.logo::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+  transition:0.6s;
+}
+
+.logo:hover::after{
+  left:100%;
+}
+
+/* Tagline */
+.tagline{
+  font-size:15px;
+  color:#ffffff;
+  line-height:1.6;
+}
+
+/* ---------------- MODAL ---------------- */
+
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  visibility:hidden;
+  opacity:0;
+  transition:all .3s ease;
+  z-index:1000;
+}
+
+.modal.show{
+  visibility:visible;
+  opacity:1;
+}
+
+.modal-content{
+  background:rgba(20,20,20,0.55);  /* lighter modal */
+  backdrop-filter:blur(20px);
+  padding:40px 50px;
+  border-radius:20px;
+  text-align:center;
+  width:320px;
+  position:relative;
+  box-shadow:0 25px 70px rgba(0,0,0,0.6);
+}
+
+.modal-content h2{
+  margin-bottom:10px;
+  color:#ffffff;
+}
+
+.modal-content p{
+  font-size:14px;
+  margin-bottom:25px;
+  color:#cccccc;
+}
+
+.modal-buttons{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+}
+
+.modal-btn{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff3f7a;
+  color:white;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+
+.modal-btn:hover{
+  background:#e6005c;
+}
+
+.modal-btn.outline{
+  background:transparent;
+  border:2px solid #ff3f7a;
+  color:#ff3f7a;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="videobb.mp4" type="video/mp4">
+</video>
+
+<div class="black-layer"></div>
+<div class="video-overlay"></div>
+
+<div class="intro-wrapper">
+ <a href="login.html" class="logo">BlushBerry</a>
+  <div class="tagline">
+    A delicate blend of softness and modern luxury wrapped in subtle pink glass elegance.
+  </div>
+</div>
+
+<div class="modal" id="authModal">
+  <div class="modal-content">
+    <h2>Welcome to BlushBerry</h2>
+    <p>Please choose an option</p>
+
+    <div class="modal-buttons">
+      <button class="modal-btn">Login</button>
+      <button class="modal-btn outline">Sign Up</button>
+    </div>
+
+    <span class="close" onclick="closeModal()">×</span>
+  </div>
+</div>
+
+<script>
+function openModal(){
+  document.getElementById("authModal").classList.add("show");
+}
+
+function closeModal(){
+  document.getElementById("authModal").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
